@@ -1,10 +1,27 @@
 # LSZ Store — e-commerce full stack
 
+![Next.js](https://img.shields.io/badge/Next.js_16-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React_19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma_7-2D3748?logo=prisma&logoColor=white)
+![Stripe](https://img.shields.io/badge/Stripe-635BFF?logo=stripe&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?logo=tailwindcss&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?logo=vercel&logoColor=white)
+
 Loja virtual de moda com catálogo responsivo, carrinho, área do cliente e painel administrativo. Desenvolvida com Next.js, React e TypeScript, com persistência em PostgreSQL e integração com Stripe Checkout e Connect.
 
 **Status: em desenvolvimento.** Este repositório apresenta a implementação e a evolução do projeto. O onboarding financeiro, a validação completa dos fluxos de pagamento e a revisão operacional ainda são requisitos para considerar a loja pronta para operação.
 
-[Visitar o site](https://lszstore2.vercel.app) · 
+[Visitar o site](https://lszstore2.vercel.app)
+
+## Capturas de tela
+
+| Home | Catálogo |
+| --- | --- |
+| ![Página inicial com banner em carrossel e seção de destaques](docs/screenshots/home.png) | ![Catálogo com filtros por categoria e cartões de produto](docs/screenshots/produtos.png) |
+| **Página do produto** | **Coleções** |
+| ![Página do produto com galeria, variações, estoque e ações de compra](docs/screenshots/produto.png) | ![Página de coleções da loja](docs/screenshots/colecoes.png) |
 
 ## Funcionalidades implementadas
 
