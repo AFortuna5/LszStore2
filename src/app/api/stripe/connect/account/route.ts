@@ -34,15 +34,15 @@ export async function POST(req: Request) {
             losses_collector: "stripe",
           },
         },
-        configuration: { merchant: { capabilities: { card_payments: { requested: true } } } },
+        configuration: { merchant: { capabilities: { card_payments: { requested: true }, pix_payments: { requested: true } } } },
         metadata: { storeId: store.id, ownerId: store.ownerId },
       }, { idempotencyKey: `connect_account_${store.id}` });
       accountId = account.id;
       await prisma.store.update({ where: { id: store.id }, data: { stripeAccountId: accountId, stripeAccountStatus: "ONBOARDING_INCOMPLETE", stripeConnectedAt: new Date() } });
     }
     try {
-      await stripe.accounts.update(accountId, {
-        capabilities: { pix_payments: { requested: true } },
+      await stripe.v2.core.accounts.update(accountId, {
+        configuration: { merchant: { capabilities: { pix_payments: { requested: true } } } },
       });
     } catch (error) {
       console.warn("Capacidade Pix ainda indisponivel para a conta conectada", error instanceof Error ? error.message : "erro");
