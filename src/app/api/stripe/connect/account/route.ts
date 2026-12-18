@@ -21,10 +21,21 @@ export async function POST(req: Request) {
     const stripe = stripeClient();
     let accountId = store.stripeAccountId;
     if (!accountId) {
-      const account = await stripe.accounts.create({
-        type: "express", country: "BR", email: session.email,
-        capabilities: { card_payments: { requested: true }, transfers: { requested: true } },
-        business_type: "individual", metadata: { storeId: store.id, ownerId: store.ownerId },
+      const account = await stripe.v2.core.accounts.create({
+        contact_email: session.email,
+        display_name: store.name,
+        dashboard: "full",
+        identity: { country: "br", entity_type: "individual" },
+        defaults: {
+          currency: "brl",
+          locales: ["pt-BR"],
+          responsibilities: {
+            fees_collector: "stripe",
+            losses_collector: "stripe",
+          },
+        },
+        configuration: { merchant: { capabilities: { card_payments: { requested: true } } } },
+        metadata: { storeId: store.id, ownerId: store.ownerId },
       }, { idempotencyKey: `connect_account_${store.id}` });
       accountId = account.id;
       await prisma.store.update({ where: { id: store.id }, data: { stripeAccountId: accountId, stripeAccountStatus: "ONBOARDING_INCOMPLETE", stripeConnectedAt: new Date() } });
